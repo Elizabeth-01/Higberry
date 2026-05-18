@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виробництво | HIGHBERRY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .main-header.scrolled {
+            background: rgba(255,255,255,0.98);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .top-logo {
+            width: 60px;
+        }
+
+        .catalog-btn a img {
+            width: 80px;
+            transition: 0.3s ease;
+        }
+
+        .catalog-btn a img:hover {
+            opacity: 0.7;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .header-top-row {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a img {
+            width: 24px;
+            transition: 0.3s ease;
+        }
+
+        .social-icons a img:hover {
+            opacity: 0.6;
+        }
+
+        .header-langs {
+            display: flex;
+            gap: 12px;
+        }
+
+        .lang-item {
+            cursor: pointer;
+            font-size: 13px;
+            color: #555;
+            transition: 0.3s ease;
+        }
+
+        .lang-item.active {
+            color: #6ab354;
+            font-weight: 700;
+        }
+
+        .menu-trigger {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .menu-trigger img {
+            width: 28px;
+        }
+
+        /* =========================================
+           SIDE MENU
+        ========================================= */
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s ease;
+            z-index: 999;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-side {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100vh;
+            background: #fff;
+            transform: translateX(100%);
+            transition: 0.3s ease;
+            z-index: 1001;
+            padding: 30px 20px;
+            overflow-y: auto;
+        }
+
+        .menu-side.active {
+            transform: translateX(0);
+        }
+
+        .menu-top-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .close-menu {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .menu-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .menu-list li {
+            margin-bottom: 20px;
+        }
+
+        .menu-list a {
+            color: #333;
+            font-size: 16px;
+            transition: 0.3s ease;
+        }
+
+        .menu-list a:hover {
+            color: #6ab354;
+        }
+
+        .menu-footer {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .menu-footer p {
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .menu-footer a {
+            color: #6ab354;
+            font-weight: 500;
+        }
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .prod-hero {
+            position: relative;
+            margin-top: 80px;
+        }
+
+        .prod-hero img.hero-bg {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* =========================================
+           CARD
+        ========================================= */
+
+        .card {
+            position: relative;
+            margin: -120px auto 80px;
+            max-width: 900px;
+            background: #fff;
+            padding: 60px 50px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .card h2 {
+            color: #6ab354;
+            text-transform: uppercase;
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .card h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #6ab354;
+            margin: 15px auto 0;
+        }
+
+        .card > p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 17px;
+            margin-bottom: 40px;
+        }
+
+        /* =========================================
+           STATS
+        ========================================= */
+
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #eee;
+            padding-top: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-unit {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-unit img {
+            width: 45px;
+        }
+
+        .stat-unit b {
+            font-size: 20px;
+            display: block;
+            color: #333;
+        }
+
+        .stat-unit span {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        /* =========================================
+           IQF SECTION
+        ========================================= */
+
+        .iqf-section {
+            max-width: 1200px;
+            margin: 40px auto 80px;
+            padding: 0 20px;
+        }
+
+        .iqf-section img {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        /* =========================================
+           PROCESS SECTION
+        ========================================= */
+
+        .process-section {
+            position: relative;
+            width: 100%;
+            max-width: 1450px;
+            margin: 120px auto;
+            padding: 0 40px;
+        }
+
+        /* ПОДВІЙНА ЗЕЛЕНА ЛІНІЯ ПО ЦЕНТРУ */
+        .process-section::before,
+        .process-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: #74bb63;
+            z-index: 1;
+        }
+
+        /* ліва лінія */
+        .process-section::before {
+            transform: translateX(-6px);
+        }
+
+        /* права лінія */
+        .process-section::after {
+            transform: translateX(6px);
+        }
+
+        /* Блок з написом M07 */
+        .process-center {
+            position: relative;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            margin: 80px 0;
+        }
+
+
+        /* Рядки процесу */
+        .process-row {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 85px;
+            align-items: stretch;
+            margin-bottom: 120px;
+            z-index: 2;
+        }
+
+        /* Вертикальний напис між блоками */
+        .process-row::before {
+            content: 'M07';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) rotate(-90deg);
+            color: #74bb63;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: #f5f5f5;
+            padding: 4px 8px;
+            z-index: 20;
+        }
+
+        /* REVERSE - для змінення порядку */
+        .process-row.reverse .process-image {
+            order: 2;
+        }
+
+        .process-row.reverse .process-card {
+            order: 1;
+        }
+
+        /* IMAGE BLOCK */
+        .process-image {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .process-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 460px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        /* CARD */
+        .process-card {
+            position: relative;
+            background: #fff;
+            border: 1px solid #8dcd7a;
+            border-radius: 14px;
+            min-height: 460px;
+            padding: 80px 55px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: 0.35s ease;
+        }
+
+        .process-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+        }
+
+        /* ICON */
+        .process-icon {
+            position: absolute;
+            top: -36px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #74bb63;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(116,187,99,0.35);
+            font-size: 36px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .process-icon img {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+        }
+
+        /* TITLE */
+        .process-card h3 {
+            text-align: center;
+            color: #74bb63;
+            font-size: 34px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .process-card h3::after {
+            content: '';
+            display: block;
+            width: 130px;
+            height: 1px;
+            background: #9ad88a;
+            margin: 18px auto 0;
+        }
+
+        /* TEXT */
+        .process-card p {
+            color: #555;
+            font-size: 17px;
+            line-height: 1.95;
+            margin-bottom: 18px;
+        }
+
+        /* =========================================
+           MAP SECTION
+        ========================================= */
+
+        .map-wrap {
+            text-align: center;
+            padding: 80px 20px;
+            background: #f7f7f7;
+        }
+
+        .map-wrap h3 {
+            color: #6ab354;
+            font-size: 28px;
+            font-weight: 300;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        .map-wrap img {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            display: block;
+            border-radius: 12px;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .footer-section {
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), url('финиш фон.png') center/cover;
+            background-attachment: fixed;
+            color: #fff;
+            padding: 80px 40px;
+            min-height: 700px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo-left {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-logo-left img {
+            width: 280px;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.4));
+        }
+
+        .footer-form-right {
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 350px;
+        }
+
+        .footer-form-right input {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #fff;
+            padding: 11px 14px;
+            border-radius: 3px;
+            font-size: 13px;
+            font-family: 'Roboto', sans-serif;
+            backdrop-filter: blur(8px);
+            transition: 0.3s ease;
+        }
+
+        .footer-form-right input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .footer-form-right input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.18);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        .footer-checkbox {
+            display: flex;
+            gap: 8px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        .footer-checkbox input {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            cursor: pointer;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .submit-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.6);
+            color: #fff;
+            padding: 10px 30px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 12px;
+            transition: 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.8);
+        }
+
+        /* =========================================
+           FOOTER DIVIDER LINES
+        ========================================= */
+
+        .footer-divider {
+            position: relative;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 40px 0;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            width: 100%;
+        }
+
+        .footer-divider-line {
+            position: absolute;
+            height: 2px;
+            background: #6ab354;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .footer-divider-line.left {
+            left: 0;
+            width: 35%;
+        }
+
+        .footer-divider-line.right {
+            right: 0;
+            width: 35%;
+        }
+
+        /* =========================================
+           FOOTER INFO
+        ========================================= */
+
+        .footer-info {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding-top: 20px;
+        }
+
+        .footer-col h4 {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 6px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .footer-col a {
+            transition: 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: #6ab354;
+        }
+
+        .footer-bottom-info {
+            text-align: right;
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+            margin-top: 20px;
+        }
+
+        /* =========================================
+           RESPONSIVE TABLET
+        ========================================= */
+
+        @media(max-width: 1100px) {
+
+            .card {
+                padding: 50px 40px;
+                margin: -100px auto 60px;
+            }
+
+            .process-row {
+                gap: 50px;
+            }
+
+            .process-card {
+                padding: 70px 40px 40px;
+                min-height: 420px;
+            }
+
+            .process-card h3 {
+                font-size: 28px;
+            }
+
+            .process-card p {
+                font-size: 15px;
+            }
+
+            .footer-content {
+                gap: 40px;
+            }
+
+            .footer-logo-left img {
+                width: 220px;
+            }
+
+            .footer-info {
+                gap: 30px;
+            }
+        }
+
+        @media(max-width: 900px) {
+
+            .main-header {
+                padding: 12px 20px;
+            }
+
+            .top-logo {
+                width: 50px;
+            }
+
+            .catalog-btn a img {
+                width: 70px;
+            }
+
+            .header-right {
+                gap: 20px;
+            }
+
+            .social-icons {
+                display: none;
+            }
+
+            .process-section {
+                padding: 0 20px;
+                margin: 80px auto;
+            }
+
+            .process-row {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                margin-bottom: 80px;
+                padding-left: 40px;
+            }
+
+            .process-row.reverse .process-image,
+            .process-row.reverse .process-card {
+                order: unset;
+            }
+
+            .process-image img {
+                min-height: 320px;
+            }
+
+            .process-card {
+                min-height: auto;
+                padding: 65px 28px 38px;
+            }
+
+            .process-card h3 {
+                font-size: 24px;
+            }
+
+            .process-card p {
+                font-size: 14px;
+                line-height: 1.75;
+            }
+
+            .card {
+                padding: 40px 25px;
+                margin: -80px auto 50px;
+            }
+
+            .card h2 {
+                font-size: 26px;
+            }
+
+            .stats-row {
+                flex-direction: column;
+                align-items: center;
+                border-top: none;
+                padding-top: 0;
+            }
+
+            .footer-section {
+                padding: 60px 20px;
+                min-height: auto;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+                margin-bottom: 30px;
+            }
+
+            .footer-logo-left img {
+                width: 180px;
+            }
+
+            .footer-form-right {
+                max-width: 100%;
+            }
+
+            .footer-info {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+
+            .map-wrap {
+                padding: 60px 20px;
+            }
+
+            .map-wrap h3 {
+                font-size: 24px;
+                margin-bottom: 30px;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .prod-hero img.hero-bg {
+                height: 300px;
+            }
+
+            .card {
+                padding: 30px 20px;
+                margin: -60px auto 40px;
+            }
+
+            .card h2 {
+                font-size: 22px;
+            }
+
+            .card > p {
+                font-size: 15px;
+            }
+
+            .stat-unit {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .process-card {
+                padding: 60px 22px 30px;
+            }
+
+            .process-card h3 {
+                font-size: 20px;
+            }
+
+            .process-icon {
+                width: 64px;
+                height: 64px;
+                top: -32px;
+            }
+
+            .header-langs {
+                gap: 8px;
+            }
+
+            .header-top-row {
+                gap: 15px;
+            }
+
+            .menu-side {
+                width: 250px;
+            }
+
+            .footer-section {
+                padding: 40px 15px;
+            }
+
+            .footer-logo-left img {
+                width: 140px;
+            }
+
+            .footer-form-right input {
+                font-size: 12px;
+            }
+
+            .footer-info {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .footer-divider {
+                height: 60px;
+                margin: 30px 0;
+            }
+
+            .map-wrap h3 {
+                font-size: 20px;
+            }
+        }
+
+        @media(max-width: 480px) {
+
+            .catalog-btn a img {
+                width: 60px;
+            }
+
+            .prod-hero img.hero-bg {
+                height: 250px;
+            }
+
+            .card {
+                padding: 25px 15px;
+            }
+
+            .card h2 {
+                font-size: 20px;
+            }
+
+            .process-row {
+                padding-left: 30px;
+            }
+
+            .process-section {
+                margin: 80px auto;
+            }
+
+            .process-center {
+                margin: 60px 0;
+            }
+
+            .footer-divider-line {
+                height: 1px;
+            }
+
+            .footer-divider-line.left,
+            .footer-divider-line.right {
+                width: 25%;
+            }
+
+            .footer-col h4 {
+                font-size: 10px;
+            }
+
+            .footer-col p,
+            .footer-col a {
+                font-size: 11px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+    <div class="header-left">
+        <a href="index.html"><img src="знак фірми.svg" alt="HIGHBERRY" class="top-logo"></a>
+        <div class="catalog-btn">
+            <a href="каталог пдф.pdf" target="_blank">
+                <img src="каталог продукції.svg" alt="Каталог продукції">
+            </a>
+        </div>
+    </div>
+    <div class="header-right">
+        <div class="header-top-row">
+            <div class="social-icons">
+                <a href="#"><img src="значок in.svg" alt="LinkedIn"></a>
+                <a href="#"><img src="значок фб.svg" alt="Facebook"></a>
+                <a href="#"><img src="значок инст.svg" alt="Instagram"></a>
+                <a href="#"><img src="значок юту.svg" alt="YouTube"></a>
+                <a href="#"><img src="значок тт.svg" alt="TikTok"></a>
+            </div>
+            <div class="header-langs">
+                <span data-lang="ua" class="lang-item active">UA</span>
+                <span data-lang="en" class="lang-item">EN</span>
+                <span data-lang="pl" class="lang-item">PL</span>
+                <span data-lang="de" class="lang-item">DE</span>
+            </div>
+            <button id="menu-btn" class="menu-trigger">
+                <img src="menu=.svg" alt="Menu">
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- SIDE MENU -->
+<div id="overlay" class="overlay"></div>
+<div id="menu-side" class="menu-side">
+    <div class="menu-top-tools">
+        <div class="header-langs">
+            <span data-lang="ua" class="lang-item active">UA</span>
+            <span data-lang="en" class="lang-item">EN</span>
+            <span data-lang="pl" class="lang-item">PL</span>
+            <span data-lang="de" class="lang-item">DE</span>
+        </div>
+        <button id="close-btn" class="close-menu">✕</button>
+    </div>
+    <ul class="menu-list">
+        <li><a href="#">КОМПАНІЯ</a></li>
+        <li><a href="growing.html">ВИРОЩУВАННЯ</a></li>
+        <li><a href="виробництво.html">ВИРОБНИЦТВО</a></li>
+        <li>
+            <a href="#">ПРОДУКЦІЯ</a>
+        </li>
+        <li><a href="#">КОНТАКТИ</a></li>
+    </ul>
+    <div class="menu-footer">
+        <p><a href="tel:+380675603808">+380 67 560 3808</a> <span>для України</span></p>
+        <p><a href="tel:+380964005555">+380 96 400 5555</a> <span>для інших країн</span></p>
+        <p><a href="mailto:high.berry@gmail.com">high.berry@gmail.com</a></p>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="prod-hero">
+    <img src="Виробництво детальніше.png" class="hero-bg" alt="Виробництво">
+
+    <div class="card">
+        <h2>ВИРОБНИЦТВО</h2>
+        <p>Агровиробничий комплекс "HIGHBERRY" має сучасний завод з переробки та заморожування продукції. Використовується технологія IQF, яка дозволяє зберегти максимальну кількість корисних речовин.</p>
+
+        <div class="stats-row">
+            <div class="stat-unit">
+                <img src="2500.png" alt="Виробництво">
+                <div><b>≈2500 тонн</b> <span>на рік</span></div>
+            </div>
+            <div class="stat-unit">
+                <img src="60.png" alt="Виробництво">
+                <div><b>≈60 тонн</b> <span>на добу</span></div>
+            </div>
+            <div class="stat-unit">
+                <img src="5.png" alt="Експорт">
+                <div><b>5 країн</b> <span>експорту</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- IQF -->
+<div class="iqf-section">
+    <img src="IQF.png" alt="IQF технологія">
+</div>
+
+<!-- PROCESS SECTION -->
+<section class="process-section">
+
+
+    <!-- STEP 1: МИТТЯ, СУШКА, ОЧИЩЕННЯ -->
+    <div class="process-row">
+        <div class="process-image">
+            <img src="виробництво1.png" alt="Миття, сушка, очищення">
+        </div>
+        <div class="process-card">
+            <div class="process-icon">1 </div>
+            <h3>МИТТЯ, СУШКА, ОЧИЩЕННЯ</h3>
+            <p>
+                Перший етап — тщательне миття та сушка сировини.
+                Спеціалізовані машини видаляють сторонні предмети
+                та забезпечують максимальну чистоту продукції.
+            </p>
+        </div>
+    </div>
+
+    <!-- STEP 2: ШНЕКУВАННЯ -->
+    <div class="process-row reverse">
+        <div class="process-card">
+            <div class="process-icon">2</div>
+            <h3>ШНЕКУВАННЯ</h3>
+            <p>
+                Шнековий транспортер переміщує продукцію
+                на наступний етап обробки. Система забезпечує
+                плавне та безпечне переміщення без пошкоджень.
+            </p>
+        </div>
+        <div class="process-image">
+            <img src="виробництво2.png" alt="Шнекування">
+        </div>
+    </div>
+
+    <!-- STEP 3: ВИДАЛЕННЯ КІСТОЧКИ -->
+    <div class="process-row">
+        <div class="process-image">
+            <img src="виробництво3.png" alt="Видалення кісточки">
+        </div>
+        <div class="process-card">
+            <div class="process-icon">3</div>
+            <h3>ВИДАЛЕННЯ КІСТОЧКИ</h3>
+            <p>
+                Автоматичні системи видалення кісточок
+                працюють з високою точністю, забезпечуючи
+                якісну обробку продукції без втрат.
+            </p>
+        </div>
+    </div>
+
+    <!-- STEP 4: БЛАНШУВАННЯ -->
+    <div class="process-row reverse">
+        <div class="process-card">
+            <div class="process-icon">4</div>
+            <h3>БЛАНШУВАННЯ</h3>
+            <p>
+                Коротка теплова обробка зупиняє ферментативні процеси
+                та зберігає природний колір і смак продукції.
+                Температурний режим контролюється автоматично.
+            </p>
+        </div>
+        <div class="process-image">
+            <img src="виробництво4.png" alt="Бланшування">
+        </div>
+    </div>
+
+    <!-- STEP 5: ГЛАЗУРУВАННЯ -->
+    <div class="process-row">
+        <div class="process-image">
+            <img src="виробництво5.png" alt="Глазурування">
+        </div>
+        <div class="process-card">
+            <div class="process-icon">5</div>
+            <h3>ГЛАЗУРУВАННЯ</h3>
+            <p>
+                Нанесення захисної глазурі запобігає окисленню
+                та висиханню продукції при зберіганні.
+                Забезпечує чудовий зовнішний вигляд.
+            </p>
+        </div>
+    </div>
+
+    <!-- STEP 6: НАРІЗКА -->
+    <div class="process-row reverse">
+        <div class="process-card">
+            <div class="process-icon">6</div>
+            <h3>НАРІЗКА</h3>
+            <p>
+                Точна нарізка продукції на потрібні розміри
+                здійснюється сучасним обладнанням.
+                Всі частини однакові за розміром та якістю.
+            </p>
+        </div>
+        <div class="process-image">
+            <img src="виробництво 6.png" alt="Нарізка">
+        </div>
+    </div>
+
+    <!-- STEP 7: КАЛІБРУВАННЯ -->
+    <div class="process-row">
+        <div class="process-image">
+            <img src="виробництво7.png" alt="Калібрування">
+        </div>
+        <div class="process-card">
+            <div class="process-icon">7</div>
+            <h3>КАЛІБРУВАННЯ</h3>
+            <p>
+                Наш завод обладнаний промисловими калібраторами
+                та конвеєром для механічного розділу на фракції.
+                Продукт сортується за формою та розмірами.
+            </p>
+        </div>
+    </div>
+
+    <!-- STEP 8: РУЧНА ІНСПЕКЦІЯ -->
+    <div class="process-row reverse">
+        <div class="process-card">
+            <div class="process-icon">8</div>
+            <h3>РУЧНА ІНСПЕКЦІЯ</h3>
+            <p>
+                Інспекція — найвідповідальніший із процесів,
+                тому цю функцію довірено висококваліфікованим
+                працівникам. Сортування за якісними показниками.
+            </p>
+        </div>
+        <div class="process-image">
+            <img src="виробництво8.png" alt="Ручна інспекція">
+        </div>
+    </div>
+
+    <!-- STEP 9: ФАСУВАННЯ -->
+    <div class="process-row">
+        <div class="process-image">
+            <img src="виробництво9.png" alt="Фасування">
+        </div>
+        <div class="process-card">
+            <div class="process-icon">9</div>
+            <h3>ФАСУВАННЯ</h3>
+            <p>
+                Автоматизовані лінії фасування забезпечують
+                максимальну точність та герметичність упаковки.
+                Кожна упаковка проходить контроль якості.
+            </p>
+        </div>
+    </div>
+
+    <!-- STEP 10: ЗАМОРОЖУВАННЯ (IQF) -->
+    <div class="process-row reverse">
+        <div class="process-card">
+            <div class="process-icon">10</div>
+            <h3>ЗАМОРОЖУВАННЯ (IQF)</h3>
+            <p>
+                Технологія IQF (Individual Quick Freezing) морозить
+                кожну ягоду окремо, зберігаючи максимум корисних речовин.
+                Продукція готова до експорту та реалізації.
+            </p>
+        </div>
+        <div class="process-image">
+            <img src="виробництво10.png" alt="Заморожування">
+        </div>
+    </div>
+
+</section>
+
+<!-- MAP -->
+<div class="map-wrap">
+    <h3>ГЕОГРАФІЯ ПОСТАВОК</h3>
+    <img src="Карта.svg" alt="Карта поставок">
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-section">
+
+    <div class="footer-content">
+        <!-- LEFT: LOGO -->
+        <div class="footer-logo-left">
+            <img src="лого меню.svg" alt="HIGHBERRY">
+        </div>
+
+        <!-- RIGHT: FORM -->
+        <div class="footer-form-right">
+            <input type="text" placeholder="Підприємство*">
+            <input type="text" placeholder="ПІБ*">
+            <input type="tel" placeholder="Телефон*">
+            <input type="email" placeholder="E-mail*">
+
+            <div class="footer-checkbox">
+                <input type="checkbox" id="agree">
+                <label for="agree">* пункти обов'язкові для заповнення. Дію згоду на обробку, зберігання та використання особистих даних</label>
+            </div>
+
+            <button class="submit-btn">НАДІСЛАТИ ЗАЯВКУ</button>
+        </div>
+    </div>
+
+    <!-- DIVIDER LINES -->
+    <div class="footer-divider">
+        <div class="footer-divider-line left"></div>
+        <div class="footer-divider-line right"></div>
+    </div>
+
+    <!-- INFO COLUMNS -->
+    <div class="footer-info">
+        <div class="footer-col">
+            <h4>ТОВ «ХАЙБЕРРІ»</h4>
+            <p>с.Старий Чорторийськ, вул.Сокола, 101-А</p>
+            <p>Волинська область, Манаевський район</p>
+            <p>Україна, 44636</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>КОМПАНІЯ</h4>
+            <a href="#">ВИРОЩУВАННЯ</a>
+            <a href="#">ВИРОБНИЦТВО</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>ВИРОБНИЦТВО</h4>
+            <a href="#">ПРОДУКЦІЯ</a>
+            <a href="#">КАТАЛОГ ПРОДУКЦІЇ</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>КОНТАКТИ</h4>
+            <p>+380 67 560 3808 <span style="display: block; color: rgba(255,255,255,0.5); font-size: 10px; margin-top: 3px;">для України</span></p>
+            <p>+380 96 400 5555 <span style="display: block; color: rgba(255,255,255,0.5); font-size: 10px; margin-top: 3px;">для інших країн</span></p>
+            <p style="margin-top: 8px;">high.berry@ukr.net</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom-info">
+        HIGHBERRY.COM 2024 © | Політика конфіденційності
+    </div>
+
+</footer>
+
+<script>
+    // Menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const closeBtn = document.getElementById('close-btn');
+    const menuSide = document.getElementById('menu-side');
+    const overlay = document.getElementById('overlay');
+
+    menuBtn.addEventListener('click', () => {
+        menuSide.classList.add('active');
+        overlay.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+        menuSide.classList.remove('active');
+        overlay.classList.remove('active');
+    });
+
+    overlay.addEventListener('click', () => {
+        menuSide.classList.remove('active');
+        overlay.classList.remove('active');
+    });
+
+    // Scroll header effect
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('.main-header');
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+</script>
+
+</body>
+
+</html>

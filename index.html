@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIGHBERRY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ВСТУПНА АНІМАЦІЯ -->
+<div id="intro" class="intro-screen">
+    <div class="animation-container">
+        <img src="вступ1.png" class="panel active" id="step1">
+        <img src="вступ2.svg" class="panel" id="step2">
+        <img src="вступ3.svg" class="panel" id="step3">
+        <img src="вступ4.svg" class="panel clickable" id="step4">
+    </div>
+</div>
+
+<div id="overlay" class="overlay"></div>
+
+<!-- БІЧНЕ МЕНЮ -->
+<div id="menu-side" class="menu-side">
+    <div class="menu-top-tools">
+        <div class="header-langs">
+            <span data-lang="ua" class="lang-item active">UA</span>
+            <span data-lang="en" class="lang-item">EN</span>
+            <span data-lang="pl" class="lang-item">PL</span>
+            <span data-lang="de" class="lang-item">DE</span>
+        </div>
+        <button id="close-btn" class="close-menu">✕</button>
+    </div>
+
+    <ul class="menu-list">
+        <li><a href="#map-section" data-key="company">КОМПАНІЯ</a></li>
+        <li><a href="growing.html" data-key="growing">ВИРОЩУВАННЯ</a></li>
+        <li><a href="виробництво.html" data-key="production">ВИРОБНИЦТВО</a></li>
+
+        <li class="has-submenu">
+            <div class="menu-link-row">
+                <a href="#" data-key="products">ПРОДУКЦІЯ</a>
+                <span class="menu-arrow">⌄</span>
+            </div>
+            <ul class="submenu">
+                <li><a href="#" data-key="fresh">Fresh</a></li>
+                <li><a href="#" data-key="frozen">Frozen</a></li>
+                <li><a href="#" data-key="retail">Роздрібні бренди</a></li>
+            </ul>
+        </li>
+
+        <li class="has-submenu">
+            <div class="menu-link-row">
+                <a href="#" data-key="news">НОВИНИ</a>
+                <span class="menu-arrow">⌄</span>
+            </div>
+            <ul class="submenu">
+                <li><a href="#" data-key="events">Події</a></li>
+                <li><a href="#" data-key="gallery">Галерея</a></li>
+                <li><a href="#" data-key="useful">Корисно та цікаво</a></li>
+            </ul>
+        </li>
+
+        <li><a href="#" data-key="contacts">КОНТАКТИ</a></li>
+    </ul>
+
+    <div class="menu-footer">
+        <p><a href="tel:+380675603808">+380 67 560 3808</a> <span data-key="for_ua">для України</span></p>
+        <p><a href="tel:+380964005555">+380 96 400 5555</a> <span data-key="for_world">для інших країн</span></p>
+        <p><a href="mailto:high.berry@gmail.com">high.berry@gmail.com</a></p>
+    </div>
+</div>
+
+<!-- ОСНОВНИЙ КОНТЕНТ -->
+<div id="site-content" class="hidden">
+
+    <header class="main-header">
+        <div class="header-left">
+            <img src="знак фірми.svg" class="top-logo">
+            <div class="catalog-btn">
+                <a href="каталог пдф.pdf" target="_blank" class="catalog-btn">
+                    <img src="каталог продукції.svg">
+                </a>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="header-top-row">
+                <div class="social-icons">
+                    <a href="#"><img src="значок in.svg"></a>
+                    <a href="#"><img src="значок фб.svg"></a>
+                    <a href="#"><img src="значок инст.svg"></a>
+                    <a href="#"><img src="значок юту.svg"></a>
+                    <a href="#"><img src="значок тт.svg"></a>
+                </div>
+                <div class="header-langs">
+                    <span data-lang="ua" class="lang-item active">UA</span>
+                    <span data-lang="en" class="lang-item">EN</span>
+                    <span data-lang="pl" class="lang-item">PL</span>
+                    <span data-lang="de" class="lang-item">DE</span>
+                </div>
+                <button id="menu-btn" class="menu-trigger">
+                    <img src="menu=.svg">
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <main class="hero-section">
+        <video autoplay muted loop playsinline class="bg-video">
+            <source src="фон-відео.mp4" type="video/mp4">
+        </video>
+
+        <div class="hero-container">
+            <img src="лого меню.svg" alt="Highberry" class="hero-main-logo">
+            <h1 data-key="hero_title">Вирощено та<br>заморожено<br>в Україні</h1>
+        </div>
+
+        <div class="bottom-controls">
+            <a href="фон-відео.mp4" target="_blank" class="showreel-btn">
+                <img src="дивитись шовер.svg">
+            </a>
+            <div id="scroll-to-next" class="scroll-down-btn">
+                <img src="down.svg">
+            </div>
+        </div>
+    </main>
+
+    <!-- MAP SECTION -->
+    <section id="map-section" style="background:#fff; padding:100px 20px; text-align:center;">
+        <h2 style="color:#6AB354; font-size:36px; margin-bottom:40px;">МИ ПОРУЧ</h2>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="icon-box"><img src="11.png"></div>
+                <p><b>11 років</b><br>НА РИНКУ</p>
+            </div>
+            <div class="stat-item">
+                <div class="icon-box"><img src="417.png"></div>
+                <p><b>417+ га</b><br>СІЛЬГОСПЗЕМЕЛЬ</p>
+            </div>
+            <div class="stat-item">
+                <div class="icon-box"><img src="2200.png"></div>
+                <p><b>2200 м²</b><br>ЗАВОД</p>
+            </div>
+        </div>
+
+        <img src="Карта.svg" style="max-width:900px; width:100%;">
+
+        <div class="map-description">
+            <div class="text-columns">
+                <div class="text-col">
+                    <p>Агровиробничий комплекс «HIGHBERRY» задовільняє попит українського та європейського споживача...</p>
+                </div>
+                <div class="text-col">
+                    <p>Вигідне географічне розташування та близькість до європейського кордону дозволяють скоротити витрати й час при транспортуванні продукції до наших клієнтів в Україні та експорту до країн Європи
+                        <a href="#" class="learn-more">ДІЗНАТИСЯ БІЛЬШЕ →</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FRESH PRODUCTS -->
+    <div class="container">
+        <img src="Полуниця.svg" alt="Полуниця" class="strawberry-img" id="product-main-img">
+        <div class="right-side">
+            <div class="fresh-block">
+                <h2>Свіжа</h2>
+                <ul class="product-list" id="product-list">
+                    <li data-product="strawberry"><div class="dot"></div><div class="content"><h3>ПОЛУНИЦЯ</h3><p></p></div></li>
+                    <li data-product="raspberry"><div class="dot"></div><div class="content"><h3>МАЛИНА</h3><p></p></div></li>
+                    <li data-product="cherry"><div class="dot"></div><div class="content"><h3>ВИШНЯ</h3><p></p></div></li>
+                    <li data-product="cauliflower"><div class="dot"></div><div class="content"><h3>ЦВІТНА КАПУСТА</h3><p></p></div></li>
+                    <li data-product="brussels"><div class="dot"></div><div class="content"><h3>БРЮСЕЛЬСЬКА КАПУСТА</h3><p></p></div></li>
+                    <li data-product="broccoli"><div class="dot"></div><div class="content"><h3>БРОКОЛІ</h3><p></p></div></li>
+                    <li data-product="pepper"><div class="dot"></div><div class="content"><h3>ПЕРЕЦЬ СОЛОДКИЙ</h3><p></p></div></li>
+                    <li data-product="plum_tomato"><div class="dot"></div><div class="content"><h3>ПОМИДОРИ СЛИВКА</h3><p></p></div></li>
+                    <li data-product="cherry_tomato"><div class="dot"></div><div class="content"><h3>ПОМИДОРИ ЧЕРІ</h3><p></p></div></li>
+                    <li data-product="onion"><div class="dot"></div><div class="content"><h3>ЦИБУЛЯ РІПЧАСТА</h3><p></p></div></li>
+                    <li data-product="leek"><div class="dot"></div><div class="content"><h3>ЦИБУЛЯ ПОРЕЙ</h3><p></p></div></li>
+                    <li data-product="carrot"><div class="dot"></div><div class="content"><h3>МОРКВА</h3><p></p></div></li>
+                    <li data-product="celery"><div class="dot"></div><div class="content"><h3>КОРІНЬ СЕЛЕРИ</h3><p></p></div></li>
+                    <li data-product="parsley"><div class="dot"></div><div class="content"><h3>КОРІНЬ ПЕТРУШКИ</h3><p></p></div></li>
+                    <li data-product="beans"><div class="dot"></div><div class="content"><h3>КВАСОЛЯ СТРУЧКОВА</h3><p></p></div></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- GROWING SECTION -->
+    <section class="growing-map">
+        <h2>ВИРОЩУВАННЯ</h2>
+
+        <div class="growing-stats">
+            <div class="stat-box">
+                <img src="417.png">
+                <p><b>400+ гектарів</b><br>СІЛЬГОСПЗЕМЕЛЬ</p>
+            </div>
+            <div class="stat-box">
+                <img src="клубника  вирощування.png">
+                <p><b>2000+ тонн</b><br>ЯГІД</p>
+            </div>
+            <div class="stat-box">
+                <img src="БРОКОЛІ.png">
+                <p><b>4500+ тонн</b><br>ОВОЧІВ</p>
+            </div>
+        </div>
+
+        <div class="growing-layout">
+            <div class="map-side left">
+                <div class="map-item" data-text="Малина — 25,3 га"><img src="малина вирощування.png"></div>
+                <div class="map-item" data-text="Полуниця — 41 га"><img src="полуниця вирощування.png"></div>
+                <div class="map-item" data-text="Вишня — 88,2 га"><img src="вишня вирощування.png"></div>
+                <div class="map-item" data-text="Помідори — 5 га"><img src="помідори вирощування.png"></div>
+                <div class="map-item" data-text="Цибуля — 10 га"><img src="цибуля вирощування.png"></div>
+            </div>
+
+            <div class="map-center">
+                <img src="карта вирощування.png" class="main-map">
+                <div id="map-info-box" class="map-info-box"></div>
+            </div>
+
+            <div class="map-side right">
+                <div class="map-item" data-text="Броколі — 45 га"><img src="броколі вирощування.png"></div>
+                <div class="map-item" data-text="Брюсельська капуста — 6 га"><img src="брюсельська вирощування.png"></div>
+                <div class="map-item" data-text="Цвітна капуста — 18 га"><img src="цвітна вирощування.png"></div>
+                <div class="map-item" data-text="Перець — 7 га"><img src="перець вирощування.png"></div>
+                <div class="map-item" data-text="Коренеплоди — 10,4 га"><img src="корнеплоди вирощування.png"></div>
+                <div class="map-item" data-text="Квасоля — 0,6 га"><img src="квасоля вирощування.png"></div>
+            </div>
+        </div>
+
+        <div class="growing-text">
+            <div class="text-col">
+                Агровиробничий комплекс "HIGHBERRY" постійно вдосконалює технологію вирощування культур, отримуючи максимальний об'єм врожаю з одного гектара. Єдиний агрохімічний аналіз у кожному кілограмі всієї партії гарантує продукція, зібрана на наших полях.
+            </div>
+            <div class="text-col">
+                Особливу увагу приділяємо раціональному використанню та контролю за нормами внесення добрив і засобів захисту рослин.
+                <a href="growing.html" class="learn-link">ДІЗНАТИСЯ БІЛЬШЕ →</a>
+            </div>
+        </div>
+
+        <!-- FROZEN SECTION -->
+        <section class="frozen-section">
+            <div class="frozen-container">
+                <div class="frozen-photos">
+                    <div class="photo-stack">
+                        <img src="ТМ.png" alt="TM Highberry" class="frozen-img active" id="img-tm">
+                        <img src="Ягоди та фрукти.png" alt="Ягоди та фрукти" class="frozen-img" id="img-berries">
+                        <img src="Дикорослі ягоди.png" alt="Дикорослі ягоди" class="frozen-img" id="img-wild">
+                        <img src="Овочі та гриби .png" alt="Овочі та гриби" class="frozen-img" id="img-veggies">
+                        <img src="Суміші.png" alt="Суміші" class="frozen-img" id="img-mixes">
+                        <img src="Фруктове та ягідне пюре.png" alt="Пюре" class="frozen-img" id="img-puree">
+                    </div>
+                </div>
+
+                <div class="frozen-content">
+                    <h2 class="frozen-title">ЗАМОРОЖЕНА</h2>
+
+                    <ul class="frozen-accordion">
+                        <li class="accordion-item active" data-target="img-tm">
+                            <div class="accordion-header">
+                                <span class="accordion-dot"></span>
+                                <h3>TM HIGHBERRY</h3>
+                            </div>
+                            <div class="accordion-body">
+                                <p>торгівельна марка для роздрібу</p>
+                                <a href="#" class="details-link">деталі на сайті <span class="green-arrow">→</span></a>
+                            </div>
+                        </li>
+                        <li class="accordion-item" data-target="img-berries">
+                            <div class="accordion-header">
+                                <span class="accordion-dot"></span>
+                                <h3>ЯГОДИ ТА ФРУКТИ</h3>
+                            </div>
+                            <div class="accordion-body">
+                                <p>полуниця, ожина, малина, вишня</p>
+                                <a href="#" class="details-link">детальніше <span class="green-arrow">→</span></a>
+                            </div>
+                        </li>
+                        <li class="accordion-item" data-target="img-wild">
+                            <div class="accordion-header">
+                                <span class="accordion-dot"></span>
+                                <h3>ДИКОРОСЛІ ЯГОДИ</h3>
+                            </div>
+                            <div class="accordion-body">
+                                <p>ожина, журавлина, чорниця, горобина, обліпиха, чорноплідна горобина</p>
+                                <a href="#" class="details-link">детальніше <span class="green-arrow">→</span></a>
+                            </div>
+                        </li>
+                        <li class="accordion-item" data-target="img-veggies">
+                            <div class="accordion-header">
+                                <span class="accordion-dot"></span>
+                                <h3>ОВОЧІ ТА ГРИБИ</h3>
+                            </div>
+                            <div class="accordion-body">
+                                <p>броколі, брюссельська капуста, цвітна капуста, болгарський перець, помідор, морква</p>
+                                <a href="#" class="details-link">детальніше <span class="green-arrow">→</span></a>
+                            </div>
+                        </li>
+                        <li class="accordion-item" data-target="img-mixes">
+                            <div class="accordion-header">
+                                <span class="accordion-dot"></span>
+                                <h3>СУМІШІ</h3>
+                            </div>
+                            <div class="accordion-body">
+                                <p>суміші овочів, ягід і фруктів</p>
+                                <a href="#" class="details-link">детальніше <span class="green-arrow">→</span></a>
+                            </div>
+                        </li>
+                        <li class="accordion-item" data-target="img-puree">
+                            <div class="accordion-header">
+                                <span class="accordion-dot"></span>
+                                <h3>ФРУКТОВЕ ТА ЯГІДНЕ ПЮРЕ</h3>
+                            </div>
+                            <div class="accordion-body">
+                                <p>полуничне і малинове пюре без кісточок</p>
+                                <a href="#" class="details-link">детальніше <span class="green-arrow">→</span></a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTION SECTION -->
+        <section class="production-section">
+            <h2 class="production-main-title">ВИРОБНИЦТВО</h2>
+
+            <div class="production-hero-card">
+                <div class="hero-card-content">
+                    <div class="hero-image-box">
+                        <img src="Виробництво.png" alt="IQF виробництво">
+                    </div>
+                    <div class="hero-text-box">
+                        <p>Агровиробничий комплекс "HIGHBERRY" має власний завод з переробки та заморожування ягід, фруктів, овочів, різноманітних фруктових й овочевих сумішей та ін. в промислових масштабах.</p>
+                        <p>Заморожується продукція завдяки сучасному високотехнологічному оснащенню за технологією IQF. Даний спосіб "шокової заморозки" дозволяє зберегти більшість вітамінів та корисних речовин в продукті.</p>
+                        <a href="виробництво.html" class="learn-more-link">ДІЗНАТИСЯ БІЛЬШЕ →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="production-stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon"><img src="2500.png"></div>
+                    <div class="stat-text"><b>≈2500 тонн на рік</b><br>ЗАМОРОЖУЄМО</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><img src="60.png"></div>
+                    <div class="stat-text"><b>≈60 тонн на добу</b><br>ПОТУЖНІСТЬ ВИРОБНИЦТВА</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><img src="5.png"></div>
+                    <div class="stat-text"><b>5 країн</b><br>ЕКСПОРТУЄМО</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FREEZE PROCESS -->
+        <section class="freeze-process">
+            <div class="freeze-main-container">
+                <h2 class="section-title">ТЕХНОЛОГІЧНІ ПРОЦЕСИ ЗАМОРОЗКИ</h2>
+
+                <div class="process-wrapper">
+                    <div class="process-image-box">
+                        <img id="process-image" src="миття та сушка.png" alt="Процес">
+                    </div>
+
+                    <div class="process-accordion-panel">
+                        <ul class="accordion-items-list">
+                            <li class="accordion-item active" data-product="washing">
+                                <div class="accordion-header"><span class="circle"></span><span class="step-title">МИТТЯ ТА СУШКА</span></div>
+                                <div class="accordion-content"></div>
+                            </li>
+                            <li class="accordion-item" data-product="cleaning">
+                                <div class="accordion-header"><span class="circle"></span><span class="step-title">ОЧИЩЕННЯ</span></div>
+                                <div class="accordion-content"></div>
+                            </li>
+                            <li class="accordion-item" data-product="blanching">
+                                <div class="accordion-header"><span class="circle"></span><span class="step-title">БЛАНШУВАННЯ</span></div>
+                                <div class="accordion-content"></div>
+                            </li>
+                            <li class="accordion-item" data-product="pitting">
+                                <div class="accordion-header"><span class="circle"></span><span class="step-title">ВИДАЛЕННЯ КІСТОЧКИ АБО СЕРЦЕВИНИ</span></div>
+                                <div class="accordion-content"></div>
+                            </li>
+                            <li class="accordion-item" data-product="cutting">
+                                <div class="accordion-header"><span class="circle"></span><span class="step-title">НАРІЗКА</span></div>
+                                <div class="accordion-content"></div>
+                            </li>
+                            <li class="accordion-item" data-product="glazing">
+                                <div class="accordion-header"><span class="circle"></span><span class="step-title">ГЛАЗУРУВАННЯ</span></div>
+                                <div class="accordion-content"></div>
+                            </li>
+                            <li class="accordion-item" data-product="crushing">
+                                <div class="accordion-header"><span class="circle"></span><span class="step-title">ШНЕКУВАННЯ</span></div>
+                                <div class="accordion-content"></div>
+                            </li>
+                            <li class="accordion-item" data-product="calibration">
+                                <div class="accordion-header"><span class="circle"></span><span class="step-title">КАЛІБРУВАННЯ</span></div>
+                                <div class="accordion-content"></div>
+                            </li>
+                            <li class="accordion-item" data-product="inspection">
+                                <div class="accordion-header"><span class="circle"></span><span class="step-title">РУЧНА ІНСПЕКЦІЯ</span></div>
+                                <div class="accordion-content"></div>
+                            </li>
+                            <li class="accordion-item" data-product="packaging">
+                                <div class="accordion-header"><span class="circle"></span><span class="step-title">ФАСУВАННЯ</span></div>
+                                <div class="accordion-content"></div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section class="video-section">
+        <div class="video-container">
+            <video id="process-video" poster="menu-bg.svg" playsinline preload="metadata">
+                <source src="фон-відео.mp4" type="video/mp4">
+            </video>
+            <div class="play-button" id="play-btn">
+                <img src="Vector.png" alt="Play">
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-section">
+        <div class="footer-top">
+            <img src="лого меню.svg" class="footer-logo-main" alt="Highberry">
+            <div class="footer-form-container">
+                <input type="text" placeholder="Підприємство*">
+                <input type="text" placeholder="ПІБ*">
+                <input type="tel" placeholder="Телефон*">
+                <input type="email" placeholder="E-mail*">
+                <button class="submit-btn">Надіслати заявку</button>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-address">
+                <p>ТОВ «ХАЙБЕРРІ»</p>
+                <p>с.Старий Чорторийськ, вул.Сокола, 101-А<br>Волинська область, Україна</p>
+            </div>
+            <div class="footer-nav-cols">
+                <div>
+                    <a href="#">Компанія</a>
+                    <a href="#">Вирощування</a>
+                </div>
+                <div>
+                    <a href="#">Виробництво</a>
+                    <a href="#">Продукція</a>
+                </div>
+            </div>
+            <div class="footer-contacts-info">
+                <p>+380 67 560 3808</p>
+                <p>high.berry@ukr.net</p>
+                <div class="footer-socials">
+                    <img src="значок инст.svg"> <img src="значок фб.svg"> <img src="значок in.svg">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
